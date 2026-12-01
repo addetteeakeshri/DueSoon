@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="DueSoon — a calm, simple workspace for tracking assignments, exams and academic deadlines.">
+  <title>DueSoon — Academic planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="DueSoon home"><span class="brand-mark">D</span><span>DueSoon</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="calendar"><span>▦</span> Calendar</button>
+        <button class="nav-link" data-view="tasks"><span>☷</span> All tasks</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><strong>Small steps add up.</strong><p>Keep your next deadline visible and make a little progress every day.</p></div>
+        <span class="local-note">Your tasks stay on this device.</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR STUDY SPACE</p><h1 id="page-title">Overview</h1></div>
+        <button class="primary-btn" id="add-task-btn"><span>＋</span> Add task</button>
+      </header>
+
+      <section id="dashboard-view" class="view">
+        <div class="welcome-row"><div><h2 id="greeting">Make today count.</h2><p>Here’s what’s happening with your coursework.</p></div><div class="date-chip" id="date-chip"></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">Open tasks</span><strong id="stat-open">0</strong><span class="stat-foot">Ready when you are</span></article>
+          <article class="stat-card"><span class="stat-label">Due this week</span><strong id="stat-week">0</strong><span class="stat-foot">Keep an eye on these</span></article>
+          <article class="stat-card"><span class="stat-label">Completed</span><strong id="stat-done">0</strong><span class="stat-foot">Progress worth celebrating</span></article>
+          <article class="stat-card progress-card"><div><span class="stat-label">Your progress</span><strong id="stat-progress">0%</strong><span class="stat-foot">Tasks completed</span></div><div class="progress-ring" id="progress-ring"><span id="ring-label">0%</span></div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">UP NEXT</p><h2>Upcoming deadlines</h2></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="upcoming-list" class="task-list"></div></section>
+          <section class="panel focus-panel"><div class="panel-heading"><div><p class="eyebrow">A LITTLE FOCUS</p><h2>Study snapshot</h2></div><span class="sparkle">✦</span></div><p class="focus-copy">A clear plan makes a busy week feel more manageable.</p><div class="focus-row"><span class="dot dot-high"></span><span>High priority</span><strong id="high-count">0</strong></div><div class="focus-row"><span class="dot dot-medium"></span><span>Medium priority</span><strong id="medium-count">0</strong></div><div class="focus-row"><span class="dot dot-low"></span><span>Low priority</span><strong id="low-count">0</strong></div><div class="quote-box">“You don’t have to see the whole staircase, just take the first step.”</div></section>
+        </div>
+      </section>
+
+      <section id="tasks-view" class="view hidden">
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search tasks, subjects or notes…" aria-label="Search tasks"></label><select id="status-filter" aria-label="Filter by status"><option value="all">All status</option><option value="open">Open</option><option value="done">Completed</option></select><select id="priority-filter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select></div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR WORKLOAD</p><h2>All tasks <span class="count-pill" id="task-count">0</span></h2></div><select id="type-filter" aria-label="Filter by type"><option value="all">All types</option><option value="Assignment">Assignment</option><option value="Exam">Exam</option><option value="Project">Project</option><option value="Reading">Reading</option><option value="Other">Other</option></select></div><div id="all-tasks-list" class="task-list"></div></div>
+      </section>
+
+      <section id="calendar-view" class="view hidden">
+        <div class="panel calendar-panel"><div class="calendar-head"><div><p class="eyebrow">PLAN AHEAD</p><h2 id="calendar-month">Month</h2></div><div class="calendar-controls"><button class="icon-btn" id="prev-month" aria-label="Previous month">←</button><button class="icon-btn" id="next-month" aria-label="Next month">→</button></div></div><div class="calendar-grid calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="calendar-days" class="calendar-grid"></div><div class="selected-day"><div><p class="eyebrow">SELECTED DAY</p><h3 id="selected-date-title">Choose a date</h3></div><div id="selected-day-tasks" class="task-list compact-list"></div></div></div>
+      </section>
+
+      <footer class="footer"><span>DueSoon · Make deadlines feel lighter.</span><div><button class="text-btn" id="export-btn">Export backup</button><label class="text-btn import-label">Import backup<input type="file" id="import-input" accept="application/json,.json" hidden></label><button class="text-btn" id="clear-demo-btn">Remove sample tasks</button></div></footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="task-dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialog-title">Add a task</h2></div><button type="button" class="icon-btn" id="close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="task-id">
+      <label class="field">Task title<input id="task-title" maxlength="100" required placeholder="e.g. Finish calculus problem set"></label>
+      <div class="form-row"><label class="field">Subject<input id="task-subject" maxlength="60" placeholder="e.g. Mathematics"></label><label class="field">Due date<input id="task-date" type="date" required></label></div>
+      <div class="form-row"><label class="field">Task type<select id="task-type"><option>Assignment</option><option>Exam</option><option>Project</option><option>Reading</option><option>Other</option></select></label><label class="field">Priority<select id="task-priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label></div>
+      <label class="field">Notes<textarea id="task-notes" rows="3" maxlength="500" placeholder="Add a few helpful details (optional)"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Cancel</button><button type="submit" class="primary-btn">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
